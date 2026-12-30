@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 · 这一页没有写</title>
+<style>
+body{margin:0;background:#fbfaf6;color:#1c1b18;font-family:"Noto Serif CJK SC","Songti SC",SimSun,serif}
+.w{max-width:620px;margin:0 auto;padding:80px 22px}
+h1{font-size:30px;font-weight:600;margin:0 0 10px}
+p{font-size:18px;line-height:2}
+a{color:#1c1b18;text-decoration:underline;text-underline-offset:4px}
+small{color:#938b79;font-size:12px;letter-spacing:.1em}
+</style>
+</head>
+<body>
+<div class="w">
+<small>404</small>
+<h1>这一页没有写。</h1>
+<p>你要找的地方，不在这栋楼里。</p>
+<p><a href="./">回徐念那儿 →</a></p>
+</div>
+<script>
+(function(){
+  var p = location.pathname.split('/');
+  if (p.length > 1 && p[1]) {
+    var a = document.querySelector('a');
+    if (a) a.href = '/' + p[1] + '/';
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0}
+img{max-width:100%;height:auto}
+a{color:inherit}
+figure{margin:18px 0}
+button{color:inherit}
+
+/* 拉闸：整页进入“没电”的状态（反相），配图反两次保持大概原样 */
+html.dark{filter:invert(.93) hue-rotate(180deg);background:#000;min-height:100vh}
+html.dark img{filter:invert(1) hue-rotate(180deg) brightness(.92)}
+html.dark .pull-btn{filter:invert(1) hue-rotate(180deg)}
+
+.afterdark{display:none}
+html.dark .afterdark{display:block}
+
+.pull{display:flex;align-items:center;gap:10px;margin:26px 0 8px;flex-wrap:wrap}
+.pull-btn{font:inherit;font-size:13px;line-height:1.4;padding:5px 14px;border:1px solid #8c8c8c;background:rgba(127,127,127,.12);color:inherit;cursor:pointer;border-radius:2px}
+.pull-btn:hover{background:rgba(127,127,127,.25)}
+
+.unlock-link{display:none}
+body.unlocked .unlock-link{display:block}
+.secret{display:none}
+body.unlocked .secret{display:block}
+body.unlocked .locked-note{display:none}
+body.unlocked #locked{display:none}
+
+html.dark body{min-height:100vh}

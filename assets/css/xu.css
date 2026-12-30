@@ -1,0 +1,60 @@
+/* 徐念个人站：白纸、宋体、单栏、手写批注的红色 */
+body.xu{background:#fbfaf6;color:#1c1b18;font-family:"Noto Serif CJK SC","Songti SC","STSong","SimSun",serif}
+.xu-top{max-width:660px;margin:0 auto;padding:22px 22px 0;display:flex;align-items:baseline;gap:12px}
+.xu-top a{text-decoration:none;font-size:15px;letter-spacing:.14em;color:#1c1b18}
+.xu-top span{font-size:12px;color:#9b9484;letter-spacing:.1em}
+.xu-wrap{max-width:660px;margin:0 auto;padding:6px 22px 40px}
+.xu-wrap h1{font-size:29px;font-weight:600;line-height:1.45;margin:36px 0 8px;letter-spacing:.01em}
+.xu-date{font-size:12px;color:#938b79;letter-spacing:.1em;margin-bottom:30px}
+.xu-wrap p{font-size:18px;line-height:2.05;margin:0 0 .95em;text-align:justify}
+.xu-wrap a{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.xu-note{color:#9c2c1e;font-size:15px;line-height:1.95;border-left:2px solid #cfa39b;padding-left:13px;margin:28px 0}
+.xu-small{font-size:14px;color:#7f7868;line-height:1.9}
+.xu-hr{border:0;border-top:1px solid #ddd6c6;margin:42px 0}
+.xu-links{list-style:none;padding:0;margin:40px 0 0}
+.xu-links li{margin:0 0 16px;font-size:19px}
+.xu-links li small{font-size:12px;color:#999180;margin-left:8px}
+.xu-foot{max-width:660px;margin:0 auto;padding:0 22px 64px;color:#a49d8c;font-size:12px;letter-spacing:.08em}
+.xu-img img{width:100%;border:1px solid #d8d2c3;display:block}
+.xu-img figcaption{font-size:12px;color:#898271;margin-top:7px;line-height:1.7}
+.xu-nav{display:flex;justify-content:space-between;gap:16px;margin-top:64px;padding-top:14px;border-top:1px solid #ded8c8;font-size:14px;line-height:1.7}
+.xu-nav a{text-decoration:none}
+.xu-nav span{color:#a59e8c}
+.riji-list{list-style:none;padding:0;margin:28px 0 0}
+.riji-list li{border-bottom:1px dashed #ded8c8}
+.riji-list a{display:flex;justify-content:space-between;gap:12px;padding:11px 0;text-decoration:none;font-size:16px}
+.riji-list .d{color:#938b79;font-size:13px;white-space:nowrap;flex:none}
+.riji-list a:hover{color:#9c2c1e}
+.diary-body{font-size:19px;line-height:2.15}
+.diary-body p{margin:0 0 1em}
+.diary-strokes{margin:60px 0 0;letter-spacing:.55em;font-size:26px;color:#555;line-height:1.6;word-break:break-all}
+.xu-quote{margin:30px 0;padding:2px 0 2px 16px;border-left:2px solid #c9c1ae;color:#4a463d}
+.xu-quote p{font-size:17px;margin:0 0 .4em}
+.xu-table{width:100%;border-collapse:collapse;margin:22px 0;font-size:15px}
+.xu-table td{border-bottom:1px solid #ded8c8;padding:8px 4px;vertical-align:top}
+.xu-table td:first-child{white-space:nowrap;color:#898271;width:84px}
+.xu-pager{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;margin-top:14px}
+.xu-pager a{text-decoration:none}
+.xu-empty{color:#938b79;font-size:13px}
+.pull{color:#898271}
+.pull-btn{border-color:#b3ab97;background:#f1ede3}
+.afterdark{margin-top:10px !important;color:#9c2c1e !important;font-size:16px;line-height:1.9}
+html.dark .afterdark{color:#ffd9c9}
+.zuihou p{font-size:19px;line-height:2.15}
+@media (max-width:480px){
+  .xu-wrap h1{font-size:25px}
+  .xu-wrap p{font-size:17px;line-height:2}
+  .xu-links li{font-size:18px}
+  .xu-top{padding-top:18px}
+  .xu-wrap p{text-align:left}
+}
+
+/* 平面图、日记竖线、翻页 */
+.xu-map{display:block;width:100%;max-width:560px;height:auto;margin:20px auto 22px;color:#3a372f}
+.diary-strokes{margin:64px 0 20px;line-height:1.4;white-space:nowrap}
+.diary-strokes i{display:inline-block;width:0;height:1.35em;border-left:2px solid #555;margin-right:18px;vertical-align:middle;transform:rotate(.8deg)}
+.diary-strokes i:nth-child(3n){transform:rotate(-1.2deg);height:1.2em}
+.diary-strokes i:nth-child(5n){height:1.5em}
+.xu-pager{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px;margin-top:52px;padding-top:14px;border-top:1px solid #ded8c8}
+.xu-pager a{text-decoration:none}
+.xu-pager .xu-empty{color:#a59e8c}

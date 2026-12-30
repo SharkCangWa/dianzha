@@ -1,0 +1,26 @@
+/* 临雾市第四小学（2001） */
+body.sx{background:#e9f2d9;font-family:SimSun,"Noto Serif CJK SC",serif;font-size:14px;color:#222;line-height:1.85}
+.sx-page{max-width:760px;margin:10px auto;background:#fff;border:2px ridge #7ea55a}
+.sx-banner{background:linear-gradient(90deg,#2c6e2f,#63a04a);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:10px}
+.sx-banner .star{font-size:24px;line-height:1}
+.sx-banner h1{margin:0;font-size:24px;letter-spacing:.1em}
+.sx-banner small{font-size:11px;color:#d8efc9;display:block;letter-spacing:.06em}
+.sx-nav{background:#e7f1d8;border-bottom:1px solid #a8c68d;padding:5px 12px;font-size:13px}
+.sx-nav a{margin-right:14px;color:#285c25}
+.sx-body{padding:14px 20px 22px}
+.sx-body h2{font-size:18px;color:#2c6e2f;border-left:5px solid #6da33f;padding-left:8px;margin:8px 0 14px}
+.sx-body h3{font-size:15px;margin:16px 0 6px;color:#2c6e2f}
+.sx-body p{margin:0 0 .8em}
+.sx-body a{color:#1c4f9c}
+.sx-table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}
+.sx-table th,.sx-table td{border:1px solid #b7cda1;padding:5px 7px}
+.sx-table th{background:#eaf3dd;font-weight:normal;text-align:left}
+.sx-zuowen{background:#fffdf0;border:1px solid #d7cfa9;padding:20px 26px;margin:14px 0;line-height:2;font-size:16px}
+.sx-zuowen h3{text-align:center;font-size:21px;margin:0 0 6px;color:#222}
+.sx-zuowen .by{text-align:center;color:#666;font-size:13px;margin-bottom:18px}
+.sx-zuowen p{text-indent:2em;margin:0 0 .6em}
+.sx-zuowen .score{text-align:right;color:#b22;margin-top:12px}
+.sx-news{list-style:none;padding:0;margin:0}
+.sx-news li{border-bottom:1px dotted #b7cda1;padding:5px 0}
+.sx-foot{border-top:1px solid #a8c68d;background:#eef6e2;padding:8px 14px;font-size:12px;color:#456}
+@media(max-width:600px){.sx-banner h1{font-size:19px}.sx-body{padding:12px 14px}.sx-zuowen{padding:14px 14px}}

@@ -1,0 +1,31 @@
+/* 国网临雾供电公司网上营业厅（2010 版政务蓝） */
+body.power{background:#f2f6fa;font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:14px;color:#222;line-height:1.8}
+.pw-top{background:#0b4f9c;color:#cfe0f2;font-size:12px}
+.pw-top .in{max-width:960px;margin:0 auto;padding:6px 16px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pw-head{background:linear-gradient(180deg,#1173c4,#0b56a4);color:#fff}
+.pw-head .in{max-width:960px;margin:0 auto;padding:18px 16px 14px;display:flex;align-items:center;gap:14px}
+.pw-logo{width:46px;height:46px;border-radius:50%;border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:11px;line-height:1.2;text-align:center;flex:none}
+.pw-head h1{font-size:24px;margin:0;letter-spacing:.04em}
+.pw-head small{display:block;font-size:12px;font-weight:normal;color:#bcd8f2;letter-spacing:.06em}
+.pw-nav{background:#0a4690}
+.pw-nav .in{max-width:960px;margin:0 auto;display:flex;flex-wrap:wrap;padding:0 8px}
+.pw-nav a{color:#fff;text-decoration:none;padding:8px 16px;font-size:14px;display:block}
+.pw-nav a.on,.pw-nav a:hover{background:#0d63bd}
+.pw-main{max-width:960px;margin:16px auto;padding:0 16px 30px}
+.pw-crumb{font-size:12px;color:#6b7c8d;margin-bottom:10px}
+.pw-card{background:#fff;border:1px solid #d6e1ec;padding:22px 26px;margin-bottom:16px}
+.pw-card h2{font-size:20px;color:#0b4f9c;margin:0 0 16px;padding-bottom:10px;border-bottom:1px solid #dce7f2}
+.pw-card h3{font-size:16px;color:#0b4f9c;margin:18px 0 8px}
+.pw-table{width:100%;border-collapse:collapse;font-size:13px}
+.pw-table th,.pw-table td{border:1px solid #cbd9e6;padding:8px 10px;text-align:left}
+.pw-table th{background:#eef4fa;color:#0b4f9c;font-weight:normal}
+.pw-table tr:nth-child(even) td{background:#fafcfe}
+.pw-form label{display:inline-block;margin-right:10px}
+.pw-input{border:1px solid #9bb2c8;padding:7px 10px;font:inherit;width:220px;max-width:100%}
+.pw-btn{border:0;background:#0b5fb2;color:#fff;padding:8px 22px;font:inherit;cursor:pointer;border-radius:2px}
+.pw-note{font-size:12px;color:#7a8a99;margin-top:10px}
+.pw-foot{background:#0b3f7c;color:#c9d9ea;font-size:12px;text-align:center;padding:14px}
+.pw-kv{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;margin:10px 0 18px}
+.pw-kv dt{color:#6b7c8d}
+.pw-kv dd{margin:0}
+@media(max-width:600px){ .pw-card{padding:16px 14px} .pw-head h1{font-size:20px} .pw-kv{grid-template-columns:84px 1fr} }

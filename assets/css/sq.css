@@ -1,0 +1,41 @@
+/* 纺织新村社区服务网（1999—2001） */
+body.sq{background:#cfdbe8;color:#222;font-family:SimSun,"Noto Serif CJK SC",serif;font-size:13px;line-height:1.85}
+.sq-page{max-width:760px;margin:12px auto;background:#fff;border:1px solid #7e9cba}
+.sq-banner{background:linear-gradient(180deg,#1d4a7a 0%,#3d74a6 100%);color:#fff;padding:12px 16px 10px}
+.sq-banner h1{font-size:30px;letter-spacing:.06em;margin:0;font-family:SimSun,serif;font-weight:700}
+.sq-banner .en{font-size:10px;letter-spacing:.16em;color:#cfe1f2;font-family:Verdana,Arial,sans-serif}
+.sq-nav{background:#e4edf5;border-top:1px solid #a6c0d8;border-bottom:1px solid #a6c0d8;padding:5px 12px;font-size:13px}
+.sq-nav a{color:#14497d;margin-right:16px}
+.sq-layout{display:flex}
+.sq-side{width:152px;flex:none;background:#f2f6f9;border-right:1px solid #c0d1e0;padding:10px 11px;font-size:12px}
+.sq-side h3{font-size:13px;margin:0 0 6px;padding-bottom:3px;border-bottom:1px dotted #8fa8be;color:#14497d;font-weight:700}
+.sq-side ul{list-style:none;margin:0 0 12px;padding:0}
+.sq-side li{margin:0 0 3px}
+.sq-side a{color:#14497d;text-decoration:none}
+.sq-main{flex:1;padding:14px 20px 22px;min-width:0}
+.sq-main h2{font-size:19px;color:#14497d;border-bottom:2px solid #2c5d8d;padding-bottom:6px;margin:2px 0 14px}
+.sq-main h3{font-size:15px;margin:18px 0 6px;color:#14497d}
+.sq-main p{margin:0 0 .8em}
+.sq-crumb{font-size:12px;color:#557;margin-bottom:10px}
+.sq-list{list-style:none;padding:0;margin:0}
+.sq-list li{padding:5px 0;border-bottom:1px dotted #b9c9d8}
+.sq-list .dt{color:#777;font-size:12px;margin-right:6px}
+.sq-table{width:100%;border-collapse:collapse;font-size:12px;margin:10px 0}
+.sq-table th,.sq-table td{border:1px solid #a9bfd3;padding:4px 6px;vertical-align:top}
+.sq-table th{background:#dfeaf3;color:#14497d;font-weight:normal;text-align:left}
+.sq-notice{border:1px solid #d2b0a0;background:#fff9f2;padding:10px 12px;margin:12px 0}
+.sq-msg{border-bottom:1px dotted #adc0d2;padding:8px 0}
+.sq-msg .who{color:#14497d}
+.sq-msg .when{color:#888;font-size:12px;margin-left:8px}
+.sq-foot{border-top:1px solid #9cb7cf;background:#eef4f9;padding:8px 14px;font-size:12px;color:#556;line-height:1.8}
+.sq-foot .cnt{color:#a33}
+.sq-new{color:#c00;font-size:11px}
+.sq-btn{font:inherit;font-size:12px;padding:1px 8px;background:#e8eef4;border:1px solid #7c9bb8;cursor:pointer}
+.sq-input{border:1px solid #8aa3ba;font:inherit;padding:2px 4px;width:180px}
+@media(max-width:620px){
+ .sq-layout{display:block}
+ .sq-side{width:auto;border-right:0;border-bottom:1px solid #c0d1e0}
+ .sq-banner h1{font-size:22px}
+ .sq-main{padding:12px 14px 20px}
+}
+.sq-counter{margin-top:14px;color:#777;font-size:11px;line-height:1.7}
