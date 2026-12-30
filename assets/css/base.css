@@ -26,3 +26,13 @@ body.unlocked .locked-note{display:none}
 body.unlocked #locked{display:none}
 
 html.dark body{min-height:100vh}
+
+/* 拉闸进度：拉过一处才出现；六处拉满后给出入口 */
+#dz-tally{position:fixed;right:14px;bottom:12px;z-index:30;display:none;font:inherit;font-size:12px;line-height:1;letter-spacing:.06em;opacity:.7;pointer-events:none}
+#dz-done{display:none;position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:30;background:#7a1c1c;color:#fff;padding:9px 16px;font-size:13px;line-height:1.5;letter-spacing:.04em;border-radius:2px;box-shadow:0 2px 10px rgba(0,0,0,.28)}
+#dz-done a{color:#fff;text-decoration:none}
+#dz-done a:hover{text-decoration:underline}
+body.unlocked #dz-done{display:block}
+@media (max-width:420px){
+#dz-done{left:12px;right:12px;transform:none;text-align:center;font-size:12px;padding:8px 10px}
+}
