@@ -61,16 +61,21 @@ body.unlocked #dz-done{display:block}
 }
 
 /* 声音开关：只在有电闸的页出现 */
-#dz-sound{position:fixed;left:12px;bottom:12px;z-index:30;font:inherit;font-size:12px;line-height:1;letter-spacing:.04em;color:inherit;opacity:.65;background:none;border:1px solid rgba(127,127,127,.5);border-radius:2px;padding:7px 9px;min-height:32px;cursor:pointer}
-#dz-sound:hover{opacity:1}
+#dz-sound,#dz-light{position:fixed;left:12px;bottom:12px;z-index:30;font:inherit;font-size:12px;line-height:1;letter-spacing:.04em;color:inherit;opacity:.65;background:none;border:1px solid rgba(127,127,127,.5);border-radius:2px;padding:7px 9px;min-height:32px;cursor:pointer}
+#dz-sound:hover,#dz-light:hover{opacity:1}
+#dz-light{display:none}
 
 /* 旧站页脚上方的“徐念注” */
 .old-note{margin:28px 0 4px;padding:10px 12px 0;border-top:1px dashed rgba(127,127,127,.45);font-size:12px;line-height:1.85;opacity:.72;letter-spacing:.02em;font-weight:normal}
 .old-note b{font-weight:600;letter-spacing:.08em}
 .old-note a{color:inherit;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 
-/* 触屏：可点区域不低于 40px */
+/* 触屏：可点区域尽量不低于 40px */
 @media (pointer:coarse){
-.unlock-link a,.xu-links li a,.xu-more li a,.xu-evid-nav a,.old-note a{display:inline-block;min-height:40px;line-height:40px;padding:0}
+.unlock-link a,.xu-links li a,.xu-more li a,.xu-evid-nav a,.xu-pager a,.old-note a{display:inline-block;min-height:40px;line-height:40px;padding:0}
 .xu-evid-nav a{line-height:1.6;padding:7px 0}
+.xu-wrap .unlock-link a{padding:0}
+.xu-top a{display:inline-block;min-height:40px;line-height:40px}
+p a{padding-top:6px;padding-bottom:6px}
+.sq-nav a,.sx-nav a,.bbs-nav a,.pw-nav a,.ga-nav a,.sq-side a,.sq-list a,.wb-index a,.wb-back a,.bbs-list .t a,.sq-crumb a,.sx-crumb a,.bbs-crumb a,.pw-crumb a,.ga-crumb a{display:inline-block;min-height:40px;line-height:40px;padding-top:0;padding-bottom:0}
 }

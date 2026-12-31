@@ -69,6 +69,7 @@ html.dark .afterdark{color:#ffd9c9}
 .xu-more li small{font-size:12px;color:#999180;margin-left:8px}
 .xu-more li a{display:inline-block;padding:2px 0}
 .xu-index li.seen small::after{content:" · 已看";color:#b3a98f;letter-spacing:.02em}
+.xu-index li.part small::after{content:" · 已看 " attr(data-seen) "/" attr(data-total);color:#b3a98f;letter-spacing:.02em}
 
 /* 物证页：编号 + 翻页 */
 .xu-kicker{font-size:12px;color:#9c2c1e;letter-spacing:.2em;margin:38px 0 0}
@@ -76,7 +77,8 @@ html.dark .afterdark{color:#ffd9c9}
 .xu-evid-nav{font-size:13px;flex-wrap:wrap;gap:6px 12px}
 .xu-evid-nav span:last-child{margin-left:auto;text-align:right}
 
-/* 结尾的落地 */
+/* 结尾的落地（默认隐藏，不靠脚本也不会给新访客看见“都看完了。”） */
+#dz-fin{display:none}
 .xu-wrap .xu-fin{margin-top:30px;font-size:13px;letter-spacing:.2em;color:#a59e8c;line-height:1.8}
 .unlock-home a{font-size:20px;text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:3px;color:#9c2c1e}
 .xu-wrap .unlock-home{margin-top:34px}

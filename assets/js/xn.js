@@ -34,34 +34,48 @@
     return p.slice(bp.length);
   }
 
-  /* ---- 已读：首页目录上的“已看” ---- */
+  /* ---- 已读：首页目录上的“已看” / “已看 n/25” ---- */
+  var SUB_TOTAL = { 'riji/': 25, 'panjue/': 12 };
+  function readSeen() {
+    var seen = [];
+    try { seen = JSON.parse(lsGet(SEEN_KEY) || '[]'); } catch (e) { seen = []; }
+    return Array.isArray(seen) ? seen : [];
+  }
   function markSeen() {
     var r = routeOf(location.href);
     if (r === null) return;
-    var seen = [];
-    try { seen = JSON.parse(lsGet(SEEN_KEY) || '[]'); } catch (e) { seen = []; }
-    if (!Array.isArray(seen)) seen = [];
-    var add = [r];
-    var parts = r.split('/').filter(function (x) { return x; });
-    if (parts.length > 1) add.push(parts[0] + '/');
-    var changed = false;
-    for (var i = 0; i < add.length; i++) {
-      if (seen.indexOf(add[i]) < 0) { seen.push(add[i]); changed = true; }
-    }
-    if (changed) lsSet(SEEN_KEY, JSON.stringify(seen));
+    var seen = readSeen();
+    if (seen.indexOf(r) < 0) { seen.push(r); lsSet(SEEN_KEY, JSON.stringify(seen)); }
   }
   function markDirectory() {
     var links = document.querySelectorAll('.xu-index a[href]');
     if (!links.length) return;
-    var seen = [];
-    try { seen = JSON.parse(lsGet(SEEN_KEY) || '[]'); } catch (e) { seen = []; }
-    if (!Array.isArray(seen)) seen = [];
+    var seen = readSeen();
     for (var i = 0; i < links.length; i++) {
       var a = links[i];
       var r = routeOf(a.href);
-      if (r && seen.indexOf(r) >= 0) {
-        var li = a.closest ? a.closest('li') : null;
-        if (li) li.classList.add('seen');
+      if (!r) continue;
+      var li = a.closest ? a.closest('li') : null;
+      if (!li) continue;
+      var total = SUB_TOTAL[r];
+      if (total) {
+        /* 有子页的目录（日记 25 篇 / 判决书 12 页）：读满才标“已看”，读了一部分显示“已看 n/总数” */
+        var n = 0;
+        for (var k = 0; k < seen.length; k++) {
+          var x = seen[k];
+          if (typeof x === 'string' && x.length > r.length && x.indexOf(r) === 0) n++;
+        }
+        if (n >= total) li.classList.add('seen');
+        else if (n > 0) {
+          li.classList.add('part');
+          var sm = li.querySelector ? li.querySelector('small') : null;
+          if (sm) {
+            sm.setAttribute('data-seen', String(n));
+            sm.setAttribute('data-total', String(total));
+          }
+        }
+      } else if (seen.indexOf(r) >= 0) {
+        li.classList.add('seen');
       }
     }
   }
@@ -122,9 +136,23 @@
       d.id = 'dz-done';
       var a = document.createElement('a');
       a.href = baseHref() || '../';
-      a.textContent = '灯都关过了 · 还有一件事 →';
+      a.textContent = '灯都关过了 · 那天早上，老张看见了什么 →';
       d.appendChild(a);
       document.body.appendChild(d);
+    }
+    if (!document.getElementById('dz-light')) {
+      var lb = document.createElement('button');
+      lb.id = 'dz-light';
+      lb.type = 'button';
+      lb.textContent = '开灯';
+      lb.addEventListener('click', function () {
+        if (!isDark()) return;
+        lsSet(DARK_KEY, '0');
+        clack(false);
+        flick(false);
+        apply();
+      });
+      document.body.appendChild(lb);
     }
     if (document.querySelector('.pull-btn') && !document.getElementById('dz-sound')) {
       var sb = document.createElement('button');
@@ -156,6 +184,9 @@
       var txt = btn.querySelector('.pull-txt');
       if (txt) txt.textContent = (dark && hereOn) ? '合闸' : '拉闸';
     }
+    /* 没有电闸的页：暗着的时候左下角给一个“开灯”，省得绕回电闸页 */
+    var lb = document.getElementById('dz-light');
+    if (lb) lb.style.display = (dark && !btn) ? 'block' : 'none';
 
     var t = document.getElementById('dz-tally');
     if (t) {
@@ -199,12 +230,12 @@
   apply();
   markDirectory();
 
-  // 首页本来就有那条解锁链接，不让提示条遮着
+  // 首页本来就有那条解锁链接，不让提示条遮着；/zuihou/ 读完了也没有“下一件事”了，也不显示
   var done = document.getElementById('dz-done');
   if (done) {
     var root = baseHref();
     var here = location.href.split('#')[0].split('?')[0];
-    if (root && here === root) done.style.display = 'none';
+    if ((root && here === root) || routeOf(location.href) === 'zuihou/') done.style.display = 'none';
   }
 
   document.addEventListener('click', function (ev) {
