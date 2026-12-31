@@ -6,17 +6,40 @@ a{color:inherit}
 figure{margin:18px 0}
 button{color:inherit}
 
-/* 拉闸：整页进入“没电”的状态（反相），配图反两次保持大概原样 */
+/* 拉闸：整页进入“没电”的状态（反相）；拉下后跨页保持，直到再点合闸 */
 html.dark{filter:invert(.93) hue-rotate(180deg);background:#000;min-height:100vh}
 html.dark img{filter:invert(1) hue-rotate(180deg) brightness(.92)}
-html.dark .pull-btn{filter:invert(1) hue-rotate(180deg)}
 
+/* 拉下 / 合上时的一阵闪断 */
+html.dz-flick{animation:dz-flicker .55s steps(1,end)}
+html.dz-flick-on{animation:dz-flicker-on .4s steps(1,end)}
+@keyframes dz-flicker{
+0%{filter:none}
+18%{filter:invert(.93) hue-rotate(180deg)}
+32%{filter:none}
+48%{filter:invert(.93) hue-rotate(180deg)}
+62%{filter:none}
+78%{filter:invert(.93) hue-rotate(180deg)}
+100%{filter:invert(.93) hue-rotate(180deg)}
+}
+@keyframes dz-flicker-on{
+0%{filter:invert(.93) hue-rotate(180deg)}
+35%{filter:none}
+55%{filter:invert(.93) hue-rotate(180deg)}
+100%{filter:none}
+}
+
+/* 暗下来那一行：只在本页的闸被拉过、且现在没电时出现 */
 .afterdark{display:none}
-html.dark .afterdark{display:block}
+body.swon .afterdark{display:block}
 
 .pull{display:flex;align-items:center;gap:10px;margin:26px 0 8px;flex-wrap:wrap}
-.pull-btn{font:inherit;font-size:13px;line-height:1.4;padding:5px 14px;border:1px solid #8c8c8c;background:rgba(127,127,127,.12);color:inherit;cursor:pointer;border-radius:2px}
-.pull-btn:hover{background:rgba(127,127,127,.25)}
+.pull-btn{display:inline-flex;align-items:center;gap:10px;font:inherit;font-size:13px;line-height:1.4;padding:8px 14px 8px 10px;min-height:40px;border:1px solid #8c8c8c;background:rgba(127,127,127,.10);color:inherit;cursor:pointer;border-radius:3px}
+.pull-btn:hover{background:rgba(127,127,127,.22)}
+.pull-sw{position:relative;display:inline-block;width:32px;height:16px;border:1.5px solid currentColor;border-radius:3px;background:rgba(127,127,127,.22);flex:none}
+.pull-sw i{position:absolute;top:2px;left:2px;width:12px;height:8px;background:currentColor;border-radius:1px;transition:left .18s ease}
+.pull-btn.on .pull-sw{background:rgba(127,127,127,.55)}
+.pull-btn.on .pull-sw i{left:calc(100% - 14px)}
 
 .unlock-link{display:none}
 body.unlocked .unlock-link{display:block}
@@ -35,4 +58,19 @@ html.dark body{min-height:100vh}
 body.unlocked #dz-done{display:block}
 @media (max-width:420px){
 #dz-done{left:12px;right:12px;transform:none;text-align:center;font-size:12px;padding:8px 10px}
+}
+
+/* 声音开关：只在有电闸的页出现 */
+#dz-sound{position:fixed;left:12px;bottom:12px;z-index:30;font:inherit;font-size:12px;line-height:1;letter-spacing:.04em;color:inherit;opacity:.65;background:none;border:1px solid rgba(127,127,127,.5);border-radius:2px;padding:7px 9px;min-height:32px;cursor:pointer}
+#dz-sound:hover{opacity:1}
+
+/* 旧站页脚上方的“徐念注” */
+.old-note{margin:28px 0 4px;padding:10px 12px 0;border-top:1px dashed rgba(127,127,127,.45);font-size:12px;line-height:1.85;opacity:.72;letter-spacing:.02em;font-weight:normal}
+.old-note b{font-weight:600;letter-spacing:.08em}
+.old-note a{color:inherit;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+
+/* 触屏：可点区域不低于 40px */
+@media (pointer:coarse){
+.unlock-link a,.xu-links li a,.xu-more li a,.xu-evid-nav a,.old-note a{display:inline-block;min-height:40px;line-height:40px;padding:0}
+.xu-evid-nav a{line-height:1.6;padding:7px 0}
 }
